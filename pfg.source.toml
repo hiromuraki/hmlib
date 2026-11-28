@@ -6,7 +6,7 @@ use_gitignore = true     # 是否读取并应用项目中的 .gitignore 规则
 # 定义包含项（支持目录、具体文件、以及 * 通配符）
 include = [
     "src/",
-    "test/",
+    "tests/",
     # "main.py",
     # "*.md",
 ]

@@ -1,13 +1,14 @@
-from ..collection.list import ArrayList
-from typing import Iterable
-from pathlib import Path
-from typing import Any, Optional
-from ..datetime import DateTime
-from io import FileIO
 import hashlib
 import os
 import shutil
 import stat
+from collections.abc import Iterable
+from io import FileIO
+from pathlib import Path
+from typing import Any
+
+from ..collection.list import ArrayList
+from ..datetime import DateTime
 
 
 class SystemEntry:
@@ -34,13 +35,13 @@ class LocalFile(SystemEntry):
     def __init__(self, path: str | Path):
         super().__init__(path)
 
-        self.__sha256: Optional[str] = None
-        self.__md5: Optional[str] = None
+        self.__sha256: str | None = None
+        self.__md5: str | None = None
 
     @classmethod
     def create(cls, filepath: Path | str, create_parent_dir: bool = False) -> "LocalFile":
         if LocalFile(filepath).exists:
-            raise IOError(f"{filepath} already exists")
+            raise OSError(f"{filepath} already exists")
 
         if create_parent_dir:
             cls.__ensure_directory_exits(filepath)
@@ -51,16 +52,16 @@ class LocalFile(SystemEntry):
     @classmethod
     def delete(cls, filepath: Path | str):
         if not LocalFile(filepath).exists:
-            raise IOError(f"{filepath} not found")
+            raise OSError(f"{filepath} not found")
 
         os.remove(filepath)
 
     @classmethod
     def copy(cls, src_filepath: Path | str, dest_filepath: Path | str) -> "LocalFile":
         if not LocalFile(src_filepath).exists:
-            raise IOError(f"{src_filepath} not found")
+            raise OSError(f"{src_filepath} not found")
         if LocalFile(dest_filepath).exists:
-            raise IOError(f"{dest_filepath} already exists")
+            raise OSError(f"{dest_filepath} already exists")
 
         shutil.copyfile(src_filepath, dest_filepath)
         return LocalFile(dest_filepath)
@@ -73,9 +74,9 @@ class LocalFile(SystemEntry):
         create_dir: bool = False,
     ) -> "LocalFile":
         if not LocalFile(src_filepath).exists:
-            raise IOError(f"{src_filepath} not found")
+            raise OSError(f"{src_filepath} not found")
         if LocalFile(dest_filepath).exists:
-            raise IOError(f"{dest_filepath} already exists")
+            raise OSError(f"{dest_filepath} already exists")
 
         if create_dir:
             cls.__ensure_directory_exits(dest_filepath)
@@ -84,7 +85,9 @@ class LocalFile(SystemEntry):
         return LocalFile(dest_filepath)
 
     @classmethod
-    def compare_equality(cls, file1: "LocalFile | Path | str", file2: "LocalFile | Path | str") -> bool:
+    def compare_equality(
+        cls, file1: "LocalFile | Path | str", file2: "LocalFile | Path | str"
+    ) -> bool:
         if not isinstance(file1, LocalFile):
             file1 = LocalFile(file1)
         if not isinstance(file2, LocalFile):
@@ -94,7 +97,7 @@ class LocalFile(SystemEntry):
             stat1 = os.stat(file1.absolute_path)
             stat2 = os.stat(file2.absolute_path)
         except OSError as e:
-            raise IOError(f"Error accessing file: {e}")
+            raise OSError(f"Error accessing file: {e}") from e
 
         # 2. 安全性检查：确保两个都是常规文件 (避免管道、设备文件导致无限阻塞)
         if not (stat.S_ISREG(stat1.st_mode) and stat.S_ISREG(stat2.st_mode)):
@@ -130,7 +133,7 @@ class LocalFile(SystemEntry):
                     if not chunk1:
                         break
         except OSError as e:
-            raise IOError(f"Error reading files during comparison: {e}")
+            raise OSError(f"Error reading files during comparison: {e}") from e
         return True
 
     @property

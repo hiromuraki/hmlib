@@ -1,6 +1,6 @@
 from __future__ import annotations
+
 import time
-from typing import Optional
 from datetime import datetime
 
 
@@ -16,13 +16,13 @@ class DateTime:
 
     @staticmethod
     def from_datetime(
-        year: Optional[int] = None,
-        month: Optional[int] = None,
-        day: Optional[int] = None,
-        hour: Optional[int] = None,
-        minute: Optional[int] = None,
-        second: Optional[int] = None,
-        millisecond: Optional[int] = None,
+        year: int | None = None,
+        month: int | None = None,
+        day: int | None = None,
+        hour: int | None = None,
+        minute: int | None = None,
+        second: int | None = None,
+        millisecond: int | None = None,
     ) -> DateTime:
         """
         从日期时间组件创建DateTime对象
@@ -70,10 +70,10 @@ class DateTime:
             unix_timestamp = int(round(dt.timestamp() * 1000))
             return DateTime(unix_timestamp)
         except ValueError as e:
-            raise ValueError(f"Invalid datetime parameters: {e}")
+            raise ValueError(f"Invalid datetime parameters: {e}") from e
 
-    @staticmethod
-    def now() -> DateTime:
+    @classmethod
+    def now(cls) -> DateTime:
         return DateTime(int(round(time.time() * 1000)))
 
     @property

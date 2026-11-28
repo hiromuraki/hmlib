@@ -1,5 +1,6 @@
-from ..dynamic_object import DynamicObject
 import json
+
+from ..dynamic_object import DynamicObject
 
 
 class Json:

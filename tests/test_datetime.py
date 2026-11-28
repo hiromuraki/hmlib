@@ -7,7 +7,6 @@ import pytest
 
 from hmlib.datetime import DateTime
 
-
 datetime_module = importlib.import_module("hmlib.datetime")
 
 
@@ -50,7 +49,9 @@ def test_from_datetime_preserves_exact_calendar_values() -> None:
         ({"millisecond": 1000}, "millisecond must be between 0 and 999"),
     ],
 )
-def test_from_datetime_rejects_out_of_range_components(kwargs: dict[str, int], message: str) -> None:
+def test_from_datetime_rejects_out_of_range_components(
+    kwargs: dict[str, int], message: str
+) -> None:
     with pytest.raises(ValueError, match=message):
         DateTime.from_datetime(**kwargs)
 

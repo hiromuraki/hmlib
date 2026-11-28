@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 
 
 class Regex:
@@ -12,7 +11,7 @@ class Regex:
             return False
 
     @staticmethod
-    def match(pattern: str, text: str) -> Optional[re.Match[str]]:
+    def match(pattern: str, text: str) -> re.Match[str] | None:
         try:
             return re.match(pattern, text)
         except re.error:

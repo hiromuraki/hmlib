@@ -1,11 +1,11 @@
-from typing import Any, Generic, TypeVar, Iterable, Iterator, Callable, overload
-
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, TypeVar, overload
 
 T = TypeVar("T")
 TOut = TypeVar("TOut")
 
 
-class ArrayList(Generic[T]):
+class ArrayList[T]:
     def __init__(self, items: Iterable[T] | None = None) -> None:
         if items is None:
             items = []

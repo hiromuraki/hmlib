@@ -27,7 +27,9 @@ def test_parse_raises_for_invalid_json_text() -> None:
 
 
 def test_to_json_serializes_plain_object() -> None:
-    assert Json.to_json({"name": "Ada", "tags": ["a", "b"]}) == '{"name": "Ada", "tags": ["a", "b"]}'
+    assert (
+        Json.to_json({"name": "Ada", "tags": ["a", "b"]}) == '{"name": "Ada", "tags": ["a", "b"]}'
+    )
 
 
 def test_to_json_raises_for_non_serializable_object() -> None:

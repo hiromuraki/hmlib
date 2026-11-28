@@ -101,7 +101,7 @@ def test_file_metadata_and_hashes_are_reported_exactly(tmp_path) -> None:
 
     assert file.filename_without_extension == "source"
     assert file.extension == ".txt"
-    assert file.size_in_bytes == len("hello hmlib\n".encode("utf8"))
+    assert file.size_in_bytes == len(b"hello hmlib\n")
     assert file.get_md5() == hashlib.md5(b"hello hmlib\n").hexdigest()
     assert file.get_sha256() == hashlib.sha256(b"hello hmlib\n").hexdigest()
 

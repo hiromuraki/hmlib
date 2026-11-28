@@ -42,6 +42,6 @@ uv run pytest test/
 
 ## 说明
 
-- Python 版本要求：3.13+
+- Python 版本要求：3.12+
 - 当前仓库使用 `src` 布局
 - CI 通过 GitHub Actions 自动运行 pytest

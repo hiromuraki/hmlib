@@ -1,5 +1,6 @@
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
+
 from ..collection import ArrayList
 
 
@@ -13,7 +14,7 @@ class TextFile:
         self.__newline: str = newline
 
         if self.__path.exists():
-            with open(self.__path, mode="r", encoding=encoding, newline=newline) as fp:
+            with open(self.__path, encoding=encoding, newline=newline) as fp:
                 self.__lines = fp.read().splitlines()
         else:
             self.__lines = []
@@ -27,8 +28,7 @@ class TextFile:
         return "\n".join(self.__lines)
 
     def enumerate_lines(self) -> Iterable[str]:
-        for line in self.__lines:
-            yield line
+        yield from self.__lines
 
     def get_lines(self) -> ArrayList[str]:
         return ArrayList(self.enumerate_lines())
@@ -52,9 +52,7 @@ class TextFile:
         return self
 
     def commit_changes(self) -> "TextFile":
-        with open(
-            self.path, mode="w", encoding=self.__encoding, newline=self.__newline
-        ) as fp:
+        with open(self.path, mode="w", encoding=self.__encoding, newline=self.__newline) as fp:
             for line in self.__lines:
                 fp.write(line + self.__newline)
         return self
